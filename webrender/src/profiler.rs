@@ -654,7 +654,7 @@ impl Profiler {
         if update_avg {
             self.start = now;
         }
-        let one_second_ago = now - ONE_SECOND_NS;
+        let one_second_ago = now.saturating_sub(ONE_SECOND_NS);
         self.frame_timestamps_within_last_second.retain(|t| *t > one_second_ago);
         self.frame_timestamps_within_last_second.push(now);
 
